@@ -5,8 +5,11 @@
  *
  */
 function fetchModel(url) {
-  const models = null;
-  return models;
+  // Phải có return để trả về Promise cho bên ngoài dùng .then()
+  return fetch(url).then((response) => {
+    if (!response.ok) throw new Error("Error");
+    return response.json();
+  });
 }
 
 export default fetchModel;

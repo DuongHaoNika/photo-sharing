@@ -1,0 +1,75 @@
+* {
+  box-sizing: border-box;
+}
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  border: 1px solid black;
+  max-width: 550px;
+}
+
+.auth-card h2 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.btn-primary,
+.btn-secondary {
+  margin: 0 0;
+}
+
+.btn-primary,
+.btn-secondary {
+  background-color: #4a90e2;
+  width: 100%;
+  border-radius: 12px;
+  height: 36px;
+  color: white;
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+  background-color: #357abd;
+  cursor: pointer;
+}
+
+.toggle-section {
+  font-size: 14px;
+}
+
+.toggle-link {
+  font-weight: bold;
+}
+
+.toggle-link:hover {
+  cursor: pointer;
+}
