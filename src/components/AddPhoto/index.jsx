@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./style.css";
 
-const API_URL = `https://438gyv-8081.csb.app/photos/new`;
+const API_URL = `https://x323qp-3000.csb.app/photos/new`;
 
 function AddPhoto() {
   const [file, setFile] = useState(null);

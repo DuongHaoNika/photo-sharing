@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     const checkLogin = async () => {
       try {
         const res = await axios.get(
-          "https://438gyv-8081.csb.app/api/user/whoami",
+          "https://x323qp-3000.csb.app/api/user/whoami",
           {
             withCredentials: true,
           }

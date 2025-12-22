@@ -12,6 +12,7 @@ import LoginRegister from "./components/LoginRegister";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddPhoto from "./components/AddPhoto";
+import EditComment from "./components/EditComment";
 
 const App = () => {
   return (
@@ -50,6 +51,7 @@ const MainLayout = () => {
               <Route path="/photos/:userId" element={<UserPhotos />} />
               <Route path="/users" element={<UserList />} />
               <Route path="/addPhoto" element={<AddPhoto />} />
+              <Route path="/editComment/:commentId" element={<EditComment />} />
             </Routes>
           </Paper>
         </Grid>

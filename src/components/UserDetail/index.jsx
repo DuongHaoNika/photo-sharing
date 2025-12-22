@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Typography } from "@mui/material";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import fetchModel from "../../lib/fetchModelData";
 import "./styles.css";
@@ -12,11 +12,12 @@ function UserDetail() {
   const { userId } = useParams();
   const [user, setUser] = useState(null);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchData() {
       const response = await axios.get(
-        `https://438gyv-8081.csb.app/api/user/${userId}`,
+        `https://x323qp-3000.csb.app/api/user/${userId}`,
         { withCredentials: true }
       );
       console.log(response.data);
@@ -41,6 +42,7 @@ function UserDetail() {
       <p>Location: {user.location}</p>
       <p>Description: {user.description}</p>
       <p>Occupation: {user.occupation}</p>
+      <button className="button-navigate" onClick={() => navigate(`/photos/${userId}`)}>Photos</button>
     </>
   );
 }

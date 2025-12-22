@@ -14,4 +14,30 @@
   width: 100%;
   border-radius: 12px;
   height: 100px;
+  margin-bottom: 8px;
+}
+
+.updateComment {
+  background-color: aquamarine;
+  width: 120px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.updateComment:hover {
+  cursor: pointer;
+}
+
+.deleteComment {
+  background-color: red;
+  width: 120px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  margin-left: 20px;
+}
+
+.deleteComment:hover {
+  cursor: pointer;
 }

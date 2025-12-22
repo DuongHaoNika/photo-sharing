@@ -25,7 +25,7 @@ function LoginRegister() {
     event.preventDefault();
     try {
       const response = await axios.post(
-        "https://438gyv-8081.csb.app/admin/login",
+        "https://x323qp-3000.csb.app/admin/login",
         { login_name: login_name, password: password },
         { withCredentials: true }
       );
@@ -40,7 +40,7 @@ function LoginRegister() {
     e.preventDefault();
     try {
       const response = await axios.post(
-        "https://438gyv-8081.csb.app/admin/register",
+        "https://x323qp-3000.csb.app/admin/register",
         {
           first_name: first_name,
           last_name: last_name,

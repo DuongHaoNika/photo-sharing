@@ -24,7 +24,7 @@ function UserList() {
     async function fetchData() {
       try {
         const response = await axios.get(
-          "https://438gyv-8081.csb.app/api/user/list",
+          "https://x323qp-3000.csb.app/api/user/list",
           { withCredentials: true }
         );
         setLoading(false);

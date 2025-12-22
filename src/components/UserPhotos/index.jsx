@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import fetchModel from "../../lib/fetchModelData";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import "./styles.css";
 
 function UserPhotos() {
+  const { user: getUser } = useAuth();
   const { userId } = useParams();
   const [userPhoto, setUserPhoto] = useState(null);
   const [error, setError] = useState(null);
@@ -15,7 +16,7 @@ function UserPhotos() {
   async function fetchPhotoData() {
     try {
       const res = await axios.get(
-        `https://438gyv-8081.csb.app/api/photo/photosOfUser/${userId}`,
+        `https://x323qp-3000.csb.app/api/photo/photosOfUser/${userId}`,
         { withCredentials: true }
       );
       console.log(res.data);
@@ -38,7 +39,7 @@ function UserPhotos() {
 
     try {
       const res = await axios.post(
-        `https://438gyv-8081.csb.app/commentsOfPhoto/${photoId}`,
+        `https://x323qp-3000.csb.app/commentsOfPhoto/${photoId}`,
         { comment: newComment },
         { withCredentials: true }
       );
@@ -46,6 +47,23 @@ function UserPhotos() {
       await fetchPhotoData();
     } catch (err) {
       setCommentError("error!");
+    }
+  }
+
+  function handleEdit(commentId) {
+    navigate(`/editComment/${commentId}`);
+  }
+
+  async function deleteComment(commentId) {
+    try {
+      const res = await axios.delete(
+        `https://x323qp-3000.csb.app/commentsOfPhoto/deleteComment/${commentId}`,
+        { withCredentials: true }
+      );
+      alert("Delete OK!");
+    } catch (err) {
+      console.log(err);
+    } finally {
     }
   }
 
@@ -64,6 +82,23 @@ function UserPhotos() {
                   <b>{comment.user}</b>
                   <p>{comment.comment}</p>
                   <p>{comment.date_time}</p>
+                  {getUser._id == comment.user_id && (
+                    <>
+                      <button
+                        onClick={() => handleEdit(comment._id.toString())}
+                        className="updateComment"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        onClick={() => deleteComment(comment._id.toString())}
+                        className="deleteComment"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
@@ -78,7 +113,9 @@ function UserPhotos() {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
               />
-              <button type="submit">Comment</button>
+              <button className="updateComment" type="submit">
+                Comment
+              </button>
             </form>
             {commentError && <p style={{ color: "red" }}>{commentError}</p>}
           </div>

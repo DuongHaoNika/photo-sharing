@@ -27,7 +27,7 @@ function TopBar() {
     async function fetchData() {
       try {
         const response = await axios.get(
-          `https://438gyv-8081.csb.app/api/user/${userId}`,
+          `https://x323qp-3000.csb.app/api/user/${userId}`,
           { withCredentials: true }
         );
         setUser(response.data);
@@ -49,7 +49,7 @@ function TopBar() {
 
   async function handleLogout() {
     try {
-      await axios.post("https://438gyv-8081.csb.app/admin/logout", {
+      await axios.post("https://x323qp-3000.csb.app/admin/logout", {
         withCredentials: true,
       });
     } catch (err) {
